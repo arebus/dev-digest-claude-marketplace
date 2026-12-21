@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="uk" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Dev Digest Claude Marketplace</title>
+    <link rel="alternate" type="application/atom+xml" href="./feed.xml" title="Releases" />
+    <script>
+      // Apply saved theme/lang before first paint: dark by default, no flash.
+      try {
+        var t = localStorage.getItem('theme') || 'dark';
+        var l = localStorage.getItem('lang') || ((navigator.language || 'uk').toLowerCase().startsWith('uk') ? 'uk' : 'en');
+        document.documentElement.dataset.theme = t;
+        document.documentElement.lang = l;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

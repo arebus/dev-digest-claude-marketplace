@@ -28,6 +28,24 @@ Commit this to a project's `.claude/settings.json` so teammates are prompted to 
 }
 ```
 
+## Catalog site (GitHub Pages)
+
+A static search UI over every plugin, skill, agent, command, hook and MCP server in this repo (Vite + React, dark theme by default, uk/en).
+
+- `scripts/build-catalog.mjs` is the build-time indexer. It reads `.claude-plugin/marketplace.json` and `plugins/*`, and writes `catalog.json`, `feed.xml` and `llms.txt` (plus `embeddings.*` with `--embeddings`) into `site/public/`. It runs in CI only; Pages publishes just `site/dist`.
+- Search runs in the browser: MiniSearch (uk/en stop words, synonyms, type words like "скіл"/"agent" become a filter), optionally blended with semantic search (`multilingual-e5-small` via transformers.js, loaded on demand; falls back to lexical).
+- Deploy: `.github/workflows/pages.yml` on push to `main`. Enable it once under Settings > Pages > Source: GitHub Actions.
+
+```
+npm install
+npm run dev       # builds the catalog, then starts Vite
+npm test          # indexer + search tests
+npm run build     # catalog + production site into site/dist
+node scripts/build-catalog.mjs --embeddings   # also build semantic vectors (downloads the model)
+```
+
+Nothing in `plugins/` is required to be special: add a plugin as described below and it shows up on the site after the next deploy.
+
 ## Adding a plugin
 
 1. Create the plugin folder:

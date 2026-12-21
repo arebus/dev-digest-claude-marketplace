@@ -29,6 +29,16 @@ const SYNONYMS: Record<string, string[]> = {
   логи: ['logs'], налагодження: ['debug'], дебаг: ['debug'], продуктивність: ['performance'],
   тип: ['type'], типи: ['types'], лінт: ['lint'], стиль: ['style'], форматування: ['format'],
   review: ['review'], tests: ['test'], docs: ['documentation'],
+  запустити: ['run'], запуск: ['run'], запускати: ['run'], виконати: ['run', 'execute'],
+  помилок: ['error', 'failure'], збій: ['failure'], падіння: ['failing', 'failure'], впав: ['failing'],
+  секрет: ['secret', 'secrets'], секрети: ['secrets'], ключ: ['key', 'keys'], ключі: ['keys'], токен: ['token'],
+  вразливість: ['vulnerabilities', 'security'], аудит: ['audit'],
+  видалити: ['delete', 'remove', 'clean'], прибрати: ['clean', 'remove'], старі: ['old', 'merged'],
+  розгорнути: ['deploy'], продакшн: ['production', 'deploy'], прод: ['production'], стейджинг: ['staging'],
+  лінтер: ['lint', 'linter'], збереження: ['save'], файл: ['file'], файлу: ['file'],
+  причина: ['cause', 'root', 'debug'], причину: ['cause', 'root', 'debug'], знайти: ['find'],
+  повідомлення: ['message'], зміни: ['changes'], змін: ['changes', 'staged'], згенерувати: ['generate'], написати: ['write'],
+  юніт: ['unit'], історія: ['history'], історії: ['history'],
 };
 
 const UK_ENDINGS = ['ами', 'ями', 'ові', 'еві', 'ого', 'ому', 'ими', 'іть', 'ити', 'ати', 'ів', 'їв', 'ях', 'ах', 'ою', 'ею', 'ій', 'их', 'ий', 'им', 'ій', 'ям', 'ам', 'ся', 'а', 'я', 'у', 'ю', 'и', 'і', 'е', 'є', 'о', 'ь'];
@@ -43,6 +53,13 @@ export function stem(term: string): string {
     if (t.endsWith(e) && t.length - e.length >= 3) return t.slice(0, -e.length);
   }
   return t;
+}
+
+// Look synonyms up by stem so inflected forms (коміту/коміти/коміт) hit the same entry.
+const SYNONYMS_BY_STEM = new Map<string, string[]>();
+for (const [k, v] of Object.entries(SYNONYMS)) {
+  const key = stem(k);
+  SYNONYMS_BY_STEM.set(key, [...new Set([...(SYNONYMS_BY_STEM.get(key) ?? []), ...v])]);
 }
 
 export interface ParsedQuery {
@@ -68,6 +85,6 @@ export function parseQuery(raw: string): ParsedQuery {
     terms.push(tok);
   }
   const expanded = new Set<string>(terms);
-  for (const t of terms) for (const s of SYNONYMS[t] ?? []) expanded.add(s);
+  for (const t of terms) for (const s of SYNONYMS_BY_STEM.get(stem(t)) ?? []) expanded.add(s);
   return { terms, expanded: [...expanded], type };
 }

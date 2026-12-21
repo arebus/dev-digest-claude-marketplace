@@ -1,0 +1,32 @@
+name: Site quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e-and-lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Playwright's webServer builds the site against the fixture marketplace, then serves it.
+      # It uses the Chrome preinstalled on the runner (channel: chrome), so nothing is downloaded.
+      - name: End-to-end tests
+        run: npx playwright test
+      - name: Lighthouse (performance >= 90, accessibility >= 95)
+        run: npx --yes @lhci/cli@0.14.x autorun
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: quality-reports
+          path: |
+            test-results/
+            .lighthouseci/

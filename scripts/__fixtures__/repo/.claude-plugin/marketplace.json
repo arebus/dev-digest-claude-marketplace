@@ -1,0 +1,9 @@
+{
+  "name": "fixture-marketplace",
+  "description": "Fixture marketplace for tests",
+  "owner": { "name": "tester" },
+  "metadata": { "pluginRoot": "./plugins" },
+  "plugins": [
+    { "name": "review-kit", "source": "./plugins/review-kit", "description": "Code review helpers", "category": "productivity" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "review-kit",
+  "version": "0.2.0",
+  "description": "Code review helpers: review pull requests and run tests",
+  "author": { "name": "tester" },
+  "license": "MIT",
+  "keywords": ["review", "git", "tests"]
+}

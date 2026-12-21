@@ -1,0 +1,24 @@
+{
+  "name": "dev-digest-claude-marketplace-tools",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "site"
+  ],
+  "scripts": {
+    "catalog": "node scripts/build-catalog.mjs",
+    "test": "vitest run",
+    "build": "npm run catalog && npm run build --workspace site",
+    "dev": "npm run catalog && npm run dev --workspace site",
+    "preview": "npm run preview --workspace site"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "marked": "^15.0.0",
+    "sanitize-html": "^2.14.0",
+    "yaml": "^2.7.0"
+  }
+}

@@ -1,6 +1,8 @@
 # dev-digest-claude-marketplace
 
-A [Claude Code](https://code.claude.com) plugin marketplace. Plugins live in `plugins/` (none yet).
+A [Claude Code](https://code.claude.com) plugin marketplace. Plugins live in `plugins/`.
+
+Included: **marketplace-finder** — ask Claude what the marketplace offers (`/plugin install marketplace-finder --marketplace arebus/dev-digest-claude-marketplace`).
 
 ## Install
 

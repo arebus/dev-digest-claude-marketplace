@@ -1,0 +1,8 @@
+{
+  "name": "marketplace-finder",
+  "version": "0.1.0",
+  "description": "Find plugins, skills, agents, commands, hooks and MCP servers in the Dev Digest marketplace by describing what you need",
+  "author": { "name": "arebus" },
+  "license": "MIT",
+  "keywords": ["marketplace", "search", "discovery"]
+}

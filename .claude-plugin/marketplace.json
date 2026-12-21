@@ -1,7 +1,19 @@
 {
   "name": "dev-digest-claude-marketplace",
   "description": "Dev Digest plugins for Claude Code",
-  "owner": { "name": "arebus", "url": "https://github.com/arebus" },
-  "metadata": { "pluginRoot": "./plugins" },
-  "plugins": []
+  "owner": {
+    "name": "arebus",
+    "url": "https://github.com/arebus"
+  },
+  "metadata": {
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "marketplace-finder",
+      "source": "./plugins/marketplace-finder",
+      "description": "Find plugins, skills, agents and more in this marketplace by describing what you need",
+      "category": "productivity"
+    }
+  ]
 }

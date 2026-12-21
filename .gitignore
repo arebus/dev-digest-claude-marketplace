@@ -11,3 +11,8 @@ site/public/feed.xml
 site/public/llms.txt
 site/public/embeddings.bin
 site/public/embeddings.meta.json
+
+# Playwright
+test-results/
+playwright-report/
+.lighthouseci/

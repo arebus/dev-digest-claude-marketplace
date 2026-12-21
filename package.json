@@ -10,9 +10,12 @@
     "test": "vitest run",
     "build": "npm run catalog && npm run build --workspace site",
     "dev": "npm run catalog && npm run dev --workspace site",
-    "preview": "npm run preview --workspace site"
+    "preview": "npm run preview --workspace site",
+    "eval:semantic": "EVAL_SEMANTIC=1 vitest run hybrid.eval --reporter=verbose",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "vitest": "^3.0.0"
   },
   "dependencies": {

@@ -82,9 +82,10 @@ export function Home({ catalog, engine, route, replace }: Props) {
 
   const anyFilter = !!(q || explicitType || f.cat || f.plugin || f.tag || f.author || has.length);
 
-  const Facet = ({ label, k, values }: { label: string; k: keyof typeof f; values: [string, number][] }) =>
+  // Render function, not a component: defining a component inside Home remounts inputs on every render.
+  const facetBlock = (label: string, k: keyof typeof f, values: [string, number][]) =>
     values.length ? (
-      <fieldset>
+      <fieldset key={k}>
         <legend>{label}</legend>
         {values.map(([v, n]) => (
           <label key={v} className="check">
@@ -136,10 +137,10 @@ export function Home({ catalog, engine, route, replace }: Props) {
               </label>
             ))}
           </fieldset>
-          <Facet label={t.category} k="cat" values={facet('cat', (i) => [i.category])} />
-          <Facet label={t.plugin} k="plugin" values={facet('plugin', (i) => [i.plugin])} />
-          <Facet label={t.author} k="author" values={facet('author', (i) => [i.author].filter(Boolean))} />
-          <Facet label={t.tag} k="tag" values={facet('tag', (i) => i.tags)} />
+          {facetBlock(t.category, "cat", facet('cat', (i) => [i.category]))}
+          {facetBlock(t.plugin, "plugin", facet('plugin', (i) => [i.plugin]))}
+          {facetBlock(t.author, "author", facet('author', (i) => [i.author].filter(Boolean)))}
+          {facetBlock(t.tag, "tag", facet('tag', (i) => i.tags))}
           <fieldset>
             <legend>{t.has}</legend>
             {HAS.map((h) => (

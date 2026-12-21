@@ -54,6 +54,23 @@ const uk = {
   loading: 'Завантаження…', loadError: 'Не вдалося завантажити каталог',
   empty: 'У маркетплейсі ще немає плагінів.',
   generated: 'Зібрано',
+  newPlugin: 'Новий плагін',
+  scaffold: {
+    title: 'Створити плагін',
+    intro: 'Заповніть форму й отримайте готові файли для PR. Нічого не надсилається на сервер.',
+    name: 'Назва плагіна', description: 'Опис', version: 'Версія', author: 'Автор', license: 'Ліцензія',
+    category: 'Категорія', keywords: 'Ключові слова (через кому)', includeSkill: 'Додати стартовий скіл',
+    skillName: 'Назва скіла', skillDescription: 'Коли застосовувати скіл (опис)', skillBody: 'Інструкції скіла (markdown, необов\'язково)',
+    files: 'Згенеровані файли', entry: 'Запис для .claude-plugin/marketplace.json (додайте в масив plugins)',
+    steps: 'Розпакуйте архів у корінь репозиторію, додайте запис у marketplace.json і запустіть claude plugin validate --strict .',
+    validate: 'Перевірити', zip: 'Завантажити .zip', issue: 'Запропонувати через GitHub Issue',
+    errors: {
+      nameRequired: 'Вкажіть назву', nameFormat: 'Лише малі латинські літери, цифри та дефіси (kebab-case)',
+      nameReserved: 'Назва не може починатися з claude- або anthropic-', nameTaken: 'Плагін із такою назвою вже є',
+      descRequired: 'Вкажіть опис', versionFormat: 'Версія має бути у форматі 1.2.3',
+      skillNameFormat: 'Назва скіла: kebab-case', skillDescRequired: 'Опишіть, коли застосовувати скіл',
+    } as Record<string, string>,
+  },
 };
 
 const en: typeof uk = {
@@ -110,6 +127,23 @@ const en: typeof uk = {
   loading: 'Loading…', loadError: 'Failed to load the catalog',
   empty: 'The marketplace has no plugins yet.',
   generated: 'Built',
+  newPlugin: 'New plugin',
+  scaffold: {
+    title: 'Create a plugin',
+    intro: 'Fill in the form and get ready-to-commit files for a PR. Nothing is sent to a server.',
+    name: 'Plugin name', description: 'Description', version: 'Version', author: 'Author', license: 'License',
+    category: 'Category', keywords: 'Keywords (comma-separated)', includeSkill: 'Include a starter skill',
+    skillName: 'Skill name', skillDescription: 'When to use the skill (description)', skillBody: 'Skill instructions (markdown, optional)',
+    files: 'Generated files', entry: 'Entry for .claude-plugin/marketplace.json (add to the plugins array)',
+    steps: 'Unzip into the repository root, add the entry to marketplace.json and run claude plugin validate --strict .',
+    validate: 'Validate', zip: 'Download .zip', issue: 'Propose via GitHub issue',
+    errors: {
+      nameRequired: 'Enter a name', nameFormat: 'Lowercase letters, digits and hyphens only (kebab-case)',
+      nameReserved: 'The name cannot start with claude- or anthropic-', nameTaken: 'A plugin with this name already exists',
+      descRequired: 'Enter a description', versionFormat: 'Version must look like 1.2.3',
+      skillNameFormat: 'Skill name: kebab-case', skillDescRequired: 'Describe when to use the skill',
+    },
+  },
 };
 
 export const dicts = { uk, en };

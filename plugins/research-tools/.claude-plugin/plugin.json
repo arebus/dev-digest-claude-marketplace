@@ -1,0 +1,8 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "A read-only researcher agent: answers one concrete question from the repository or the web, with evidence and an explicit 'not found' list",
+  "author": { "name": "arebus" },
+  "license": "MIT",
+  "keywords": ["research", "agent", "read-only"]
+}

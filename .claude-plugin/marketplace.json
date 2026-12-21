@@ -1,7 +1,43 @@
 {
   "name": "dev-digest-claude-marketplace",
   "description": "Dev Digest plugins for Claude Code",
-  "owner": { "name": "arebus", "url": "https://github.com/arebus" },
-  "metadata": { "pluginRoot": "./plugins" },
-  "plugins": []
+  "owner": {
+    "name": "arebus",
+    "url": "https://github.com/arebus"
+  },
+  "metadata": {
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "marketplace-finder",
+      "source": "./plugins/marketplace-finder",
+      "description": "Find plugins, skills, agents and more in this marketplace by describing what you need",
+      "category": "productivity"
+    },
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Shared engineering skills: React, Next.js, architecture, Fastify, testing and security",
+      "category": "development"
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "Read-only researcher agent that answers with evidence",
+      "category": "development"
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "Read-only architecture boundary reviewer agent",
+      "category": "development"
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec Driven Development: spec, plan, implement, verify and retro",
+      "category": "workflow"
+    }
+  ]
 }

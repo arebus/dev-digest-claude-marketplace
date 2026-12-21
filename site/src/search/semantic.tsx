@@ -2,14 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Catalog } from '../types';
 import type { SearchHit } from './engine';
 import { parseQuery } from './query';
+import { hybridMerge } from './hybrid';
 import { useI18n } from '../i18n';
 
-// Hybrid ranking constants. Tune on the evaluation query set (spec §8).
-export const W_LEX = 0.5;
-export const W_SEM = 0.5;
-export const SEM_FLOOR = 0.78; // e5 cosines cluster high; map [floor, floor+span] -> [0, 1]
-export const SEM_SPAN = 0.2;
-export const SEM_MIN = 0.3;    // sem-only hits below this are dropped
 const MODEL_MB = '120';
 
 type Status = 'checking' | 'off' | 'loading' | 'ready' | 'unavailable';
@@ -21,7 +16,6 @@ export interface SemanticState {
   merge: (lex: SearchHit[], q: string, allow: (id: string) => boolean) => SearchHit[];
 }
 
-const normSem = (cos: number) => Math.min(1, Math.max(0, (cos - SEM_FLOOR) / SEM_SPAN));
 const hasTerms = (q: string) => parseQuery(q).terms.length > 0;
 
 export function useSemantic(_catalog: Catalog, q: string): SemanticState {
@@ -108,16 +102,7 @@ export function useSemantic(_catalog: Catalog, q: string): SemanticState {
       status, enable, disable,
       merge(lex, query, allow) {
         if (status !== 'ready' || !hasTerms(query) || scores?.q !== query) return lex;
-        const lexMap = new Map(lex.map((h) => [h.id, h.lex]));
-        const ids = new Set([...lexMap.keys(), ...[...scores.map.keys()].filter(allow)]);
-        const out: SearchHit[] = [];
-        for (const id of ids) {
-          const l = lexMap.get(id) ?? 0;
-          const s = normSem(scores.map.get(id) ?? 0);
-          if (l === 0 && s < SEM_MIN) continue;
-          out.push({ id, lex: W_LEX * l + W_SEM * s });
-        }
-        return out.sort((a, b) => b.lex - a.lex);
+        return hybridMerge(lex, scores.map, allow);
       },
     }),
     [status, scores, enable, disable],

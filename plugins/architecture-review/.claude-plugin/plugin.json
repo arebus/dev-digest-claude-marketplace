@@ -1,0 +1,9 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "A read-only architecture reviewer agent: layer boundaries and import direction in a change set or a module, every finding quoted with file:line",
+  "author": { "name": "arebus" },
+  "license": "MIT",
+  "keywords": ["architecture", "review", "agent", "read-only"],
+  "dependencies": [{ "name": "engineering-paved-path", "version": "^1.0.0" }]
+}

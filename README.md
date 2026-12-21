@@ -1,6 +1,22 @@
 # dev-digest-claude-marketplace
 
-A [Claude Code](https://code.claude.com) plugin marketplace. Plugins live in `plugins/` (none yet).
+A [Claude Code](https://code.claude.com) plugin marketplace. Plugins live in `plugins/`.
+
+| Plugin | What it gives | Depends on |
+|---|---|---|
+| [marketplace-finder](plugins/marketplace-finder) | ask Claude what the marketplace offers | |
+| [sdd-engineering](plugins/sdd-engineering/README.md) | Spec Driven Development: spec, plan, implement, verify, retro | the three below |
+| [engineering-paved-path](plugins/engineering-paved-path/README.md) | shared engineering skills | |
+| [research-tools](plugins/research-tools/README.md) | `researcher` agent | |
+| [architecture-review](plugins/architecture-review/README.md) | `architecture-reviewer` agent | engineering-paved-path |
+
+```
+sdd-engineering
+├── engineering-paved-path ^1.0.0
+├── research-tools         ^1.0.0
+└── architecture-review    ^1.0.0
+    └── engineering-paved-path ^1.0.0
+```
 
 ## Install
 
@@ -77,11 +93,19 @@ Nothing in `plugins/` is required to be special: add a plugin as described below
 
 4. Validate: `claude plugin validate --strict .` (CI runs this on every push; `--strict` is only enforced once the marketplace lists a plugin, since an empty list is a warning).
 
+## Releasing
+
+1. Bump `version` in the plugin's `plugin.json` and add the same version to its `CHANGELOG.md` (`npm test` checks they match).
+2. Merge to `main`.
+3. Tag with `claude plugin tag plugins/<name> --push` (creates `<name>--v<version>`). Tag dependencies before the plugins that need them: version ranges are resolved against these tags.
+4. A breaking change in a dependency is a major version; update the range in the plugins that depend on it.
+
 ### Rules and gotchas
 
 - Set `version` in `plugin.json` only, and **bump it on every release**; otherwise users don't receive updates.
 - Plugins are copied to a cache on install, so they can only use files inside their own folder. Use `${CLAUDE_PLUGIN_ROOT}` for bundled files and `${CLAUDE_PLUGIN_DATA}` for state that survives updates.
 - Relative `source` paths start with `./` and can't contain `..`.
 - A `CLAUDE.md` in a plugin is not loaded; put instructions in a skill.
+- `hooks`, `mcpServers` and `permissionMode` in a plugin agent's frontmatter are ignored; ship hooks in `hooks/hooks.json` and filter by `agent_type`.
 - Plugin names must not start with `claude-` or `anthropic-`.
 - Unknown JSON keys are silently ignored at load, so typos only show up in `validate`.

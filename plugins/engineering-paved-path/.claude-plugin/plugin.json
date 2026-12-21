@@ -1,0 +1,8 @@
+{
+  "name": "engineering-paved-path",
+  "version": "1.0.0",
+  "description": "Shared engineering skills: React, Next.js, frontend and onion architecture, Fastify, React Testing Library, unit testing and security",
+  "author": { "name": "arebus" },
+  "license": "MIT",
+  "keywords": ["react", "nextjs", "fastify", "architecture", "testing", "security"]
+}

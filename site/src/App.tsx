@@ -9,6 +9,7 @@ import { PluginPage, NotFound } from './pages/PluginPage';
 import { ArtifactPage } from './pages/ArtifactPage';
 import { BundlePage } from './pages/BundlePage';
 import { ChangelogPage } from './pages/ChangelogPage';
+import { ScaffoldPage } from './pages/ScaffoldPage';
 
 function useTheme() {
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
@@ -45,6 +46,7 @@ export function App() {
         <nav aria-label="main">
           <a href="#/">{t.catalog}</a>
           <a href="#/changelog">{t.changelog}</a>
+          <a href="#/new">{t.newPlugin}</a>
           <a href={`#/bundle${bundle.ids.length ? `?p=${bundle.ids.join(',')}` : ''}`}>{t.bundle}{bundle.ids.length ? ` (${bundle.ids.length})` : ''}</a>
         </nav>
         <div className="controls">
@@ -62,6 +64,7 @@ export function App() {
           page === 'artifact' && id ? <ArtifactPage catalog={catalog} id={id} /> :
           page === 'bundle' ? <BundlePage catalog={catalog} route={route} replace={replace} /> :
           page === 'changelog' ? <ChangelogPage catalog={catalog} /> :
+          page === 'new' ? <ScaffoldPage catalog={catalog} /> :
           !page ? <Home catalog={catalog} engine={engine} route={route} replace={replace} /> :
           <NotFound />
         )}

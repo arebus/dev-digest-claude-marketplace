@@ -9,6 +9,8 @@ const ALLOWED = {
   allowedAttributes: { a: ['href', 'title'], code: ['class'] },
   allowedSchemes: ['http', 'https', 'mailto'],
   transformTags: {
+    // The page owns the only <h1>; demote headings from user markdown one level.
+    h1: 'h2', h2: 'h3', h3: 'h4', h4: 'h5', h5: 'h6',
     a: (tag, attrs) => ({
       tagName: 'a',
       attribs: { ...attrs, rel: 'noopener noreferrer', target: '_blank' },

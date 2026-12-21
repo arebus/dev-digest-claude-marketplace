@@ -27,6 +27,7 @@ jobs:
         if: failure()
         with:
           name: quality-reports
+          include-hidden-files: true
           path: |
             test-results/
             .lighthouseci/

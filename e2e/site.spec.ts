@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 
 test.describe('catalog site', () => {
   test('dark theme by default, no flash', async ({ page }) => {
@@ -81,5 +83,27 @@ test.describe('catalog site', () => {
 
   test('build output does not contain the indexer script', async ({ request }) => {
     expect((await request.get('/scripts/build-catalog.mjs')).headers()['content-type']).toContain('text/html'); // SPA fallback, not JS
+  });
+
+  test('scaffold generator validates input and produces a valid zip', async ({ page }, testInfo) => {
+    await page.addInitScript(() => localStorage.setItem('lang', 'en'));
+    await page.goto('/#/new');
+    await page.getByLabel('Plugin name').fill('claude-bad');
+    await page.getByLabel('Plugin name').blur();
+    await expect(page.locator('#e-name')).toContainText('cannot start with claude-');
+    await expect(page.locator('#e-description')).toHaveCount(0); // other fields are not flagged until touched
+    await page.getByLabel('Plugin name').fill('my-plugin');
+    await page.getByLabel('Description', { exact: true }).fill('Does things');
+    await page.getByLabel('Skill name').fill('do-things');
+    await page.getByLabel('When to use the skill (description)').fill('Use when doing things');
+    await expect(page.getByText('plugins/my-plugin/skills/do-things/SKILL.md')).toBeVisible();
+
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download .zip' }).click()]);
+    const zip = testInfo.outputPath('my-plugin.zip');
+    await download.saveAs(zip);
+    expect(execFileSync('unzip', ['-t', zip]).toString()).toContain('No errors detected');
+    const pj = execFileSync('unzip', ['-p', zip, 'plugins/my-plugin/.claude-plugin/plugin.json']).toString();
+    expect(JSON.parse(pj).name).toBe('my-plugin');
+    expect(readFileSync(zip).length).toBeGreaterThan(100);
   });
 });

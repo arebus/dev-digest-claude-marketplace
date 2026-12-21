@@ -65,3 +65,9 @@ select { font: inherit; background: var(--panel); color: var(--text); border: 1p
   .topbar nav { order: 3; flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: no-preference) { .card, .btn { transition: border-color .15s; } }
+.form { display: grid; gap: .75rem; margin: 1rem 0; }
+.field { display: flex; flex-direction: column; gap: .25rem; flex: 1; min-width: 140px; }
+.field label { font-size: .85rem; color: var(--muted); }
+.field input, .field textarea { font: inherit; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: .45rem .6rem; }
+.field input[aria-invalid='true'] { border-color: var(--warn); }
+.field-error { margin: 0; color: var(--warn); font-size: .8rem; }

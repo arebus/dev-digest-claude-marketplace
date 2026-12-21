@@ -1,0 +1,36 @@
+name: Validate marketplace
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JSON syntax
+        run: |
+          find . -name '*.json' -not -path './node_modules/*' -not -path './.git/*' -print0 \
+            | xargs -0 -n1 jq empty
+      - name: Install Claude Code
+        run: npm i -g @anthropic-ai/claude-code
+      - name: Validate marketplace
+        # An empty plugins array only warns, but --strict turns warnings into errors,
+        # so be strict only once the marketplace lists a plugin.
+        run: |
+          if [ "$(jq '.plugins | length' .claude-plugin/marketplace.json)" -gt 0 ]; then
+            claude plugin validate --strict .
+          else
+            claude plugin validate .
+          fi
+      - name: Validate plugins
+        run: |
+          for dir in plugins/*/; do
+            if [ -f "$dir.claude-plugin/plugin.json" ]; then
+              claude plugin validate --strict "$dir"
+            fi
+          done

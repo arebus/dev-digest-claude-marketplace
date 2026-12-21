@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: new-module-layering
+expected_outcome: |
+  modules/labels/{routes,service,repository,helpers,constants}.ts, zod params/body at the route,
+  the 5-label rule as a pure function with a plain unit test, repository
+  tested against a real database, registration in the module registry. No empty domain/ folder and no
+  repository interface unless a fake is needed.

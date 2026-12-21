@@ -16,3 +16,9 @@ site/public/embeddings.meta.json
 test-results/
 playwright-report/
 .lighthouseci/
+
+# Plugin eval output
+plugins/*/evals/results/
+
+# run-plan artifacts
+.sdd/

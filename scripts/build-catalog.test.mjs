@@ -41,6 +41,11 @@ describe('buildCatalog (fixture)', () => {
   it('sanitizes README html', () => {
     expect(c.plugins[0].readme_html).not.toMatch(/<script/i);
   });
+  it('demotes markdown headings so the page keeps a single h1', () => {
+    const skill = c.artifacts.find((a) => a.type === 'skill');
+    expect(skill.body_html).not.toMatch(/<h1/);
+    expect(skill.body_html).toMatch(/<h2>Code review<\/h2>/);
+  });
   it('is deterministic', () => {
     expect(JSON.stringify(buildCatalog(fixture, opts))).toBe(JSON.stringify(c));
   });

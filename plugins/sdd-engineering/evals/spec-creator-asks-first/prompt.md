@@ -1,4 +1,5 @@
 ---
+plugins: [../.., ../../../engineering-paved-path, ../../../research-tools, ../../../architecture-review]
 tags: [spec-creator]
 max_turns: 20
 timeout_seconds: 600

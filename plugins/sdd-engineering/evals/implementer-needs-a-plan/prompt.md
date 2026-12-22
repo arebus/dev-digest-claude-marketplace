@@ -1,4 +1,5 @@
 ---
+plugins: [../.., ../../../engineering-paved-path, ../../../research-tools, ../../../architecture-review]
 tags: [implementer]
 max_turns: 20
 timeout_seconds: 600

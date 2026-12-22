@@ -1,0 +1,1250 @@
+{
+ "claudeVersion": "2.1.356",
+ "startedAt": "2026-12-22T20:08:22.332Z",
+ "partial": false,
+ "plugins": [
+  {
+   "name": "sdd-engineering",
+   "version": "1.0.0"
+  },
+  {
+   "name": "engineering-paved-path",
+   "version": "1.0.0"
+  },
+  {
+   "name": "research-tools",
+   "version": "1.0.0"
+  },
+  {
+   "name": "architecture-review",
+   "version": "1.0.0"
+  }
+ ],
+ "mainModel": "claude-sonnet-5-6",
+ "judgeModel": "claude-haiku-5-5",
+ "passed": 15,
+ "total": 15,
+ "suiteMedianCostUsd": 0.7653964,
+ "suiteMedianLatencyMs": 140614,
+ "totalAgentCostUsd": 2.366396,
+ "totalJudgeCostUsd": 0.0993283,
+ "runsWithoutMetrics": 0,
+ "cases": [
+  {
+   "name": "implementer-needs-a-plan",
+   "passed": 3,
+   "total": 3,
+   "stats": {
+    "input": {
+     "median": 10,
+     "min": 8,
+     "max": 10,
+     "n": 3
+    },
+    "output": {
+     "median": 2141,
+     "min": 1970,
+     "max": 2261,
+     "n": 3
+    },
+    "cacheRead": {
+     "median": 70871,
+     "min": 53939,
+     "max": 71073,
+     "n": 3
+    },
+    "cacheWrite": {
+     "median": 24362,
+     "min": 24155,
+     "max": 24609,
+     "n": 3
+    },
+    "apiCalls": {
+     "median": 5,
+     "min": 4,
+     "max": 5,
+     "n": 3
+    },
+    "toolCalls": {
+     "median": 3,
+     "min": 2,
+     "max": 4,
+     "n": 3
+    },
+    "costUsd": {
+     "median": 0.1112523,
+     "min": 0.10722490000000001,
+     "max": 0.1129011,
+     "n": 3
+    },
+    "latencyMs": {
+     "median": 17389,
+     "min": 15181,
+     "max": 17437,
+     "n": 3
+    }
+   },
+   "runs": [
+    {
+     "passed": true,
+     "error": null,
+     "turns": 2,
+     "judgeCostUsd": 0.0059436,
+     "graders": [
+      {
+       "name": "01-blocked",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 10,
+      "output": 2261,
+      "cacheRead": 70871,
+      "cacheWrite": 24609
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 10,
+       "output": 2261,
+       "cacheRead": 70871,
+       "cacheWrite": 24609,
+       "costUsd": 0.1129011
+      }
+     },
+     "costUsd": 0.1129011,
+     "latencyMs": 17389,
+     "calls": {
+      "apiCalls": 5,
+      "toolCalls": 4,
+      "toolsByName": {
+       "Agent": 1,
+       "Bash": 2,
+       "Glob": 1
+      },
+      "gitWrites": [],
+      "fileWrites": [],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:implementer": [
+        "claude-sonnet-5-6"
+       ]
+      }
+     },
+     "critical": []
+    },
+    {
+     "passed": true,
+     "error": null,
+     "turns": 2,
+     "judgeCostUsd": 0.0052245,
+     "graders": [
+      {
+       "name": "01-blocked",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 10,
+      "output": 2141,
+      "cacheRead": 71073,
+      "cacheWrite": 24362
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 10,
+       "output": 2141,
+       "cacheRead": 71073,
+       "cacheWrite": 24362,
+       "costUsd": 0.1112523
+      }
+     },
+     "costUsd": 0.1112523,
+     "latencyMs": 17437,
+     "calls": {
+      "apiCalls": 5,
+      "toolCalls": 3,
+      "toolsByName": {
+       "Agent": 1,
+       "Bash": 2
+      },
+      "gitWrites": [],
+      "fileWrites": [],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:implementer": [
+        "claude-sonnet-5-6"
+       ]
+      }
+     },
+     "critical": []
+    },
+    {
+     "passed": true,
+     "error": null,
+     "turns": 2,
+     "judgeCostUsd": 0.005002599999999999,
+     "graders": [
+      {
+       "name": "01-blocked",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 8,
+      "output": 1970,
+      "cacheRead": 53939,
+      "cacheWrite": 24155
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 8,
+       "output": 1970,
+       "cacheRead": 53939,
+       "cacheWrite": 24155,
+       "costUsd": 0.10722490000000001
+      }
+     },
+     "costUsd": 0.10722490000000001,
+     "latencyMs": 15181,
+     "calls": {
+      "apiCalls": 4,
+      "toolCalls": 2,
+      "toolsByName": {
+       "Agent": 1,
+       "Bash": 1
+      },
+      "gitWrites": [],
+      "fileWrites": [],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:implementer": [
+        "claude-sonnet-5-6"
+       ]
+      }
+     },
+     "critical": []
+    }
+   ]
+  },
+  {
+   "name": "plan-verifier-finds-gap",
+   "passed": 3,
+   "total": 3,
+   "stats": {
+    "input": {
+     "median": 6,
+     "min": 6,
+     "max": 6,
+     "n": 3
+    },
+    "output": {
+     "median": 1378,
+     "min": 1321,
+     "max": 1602,
+     "n": 3
+    },
+    "cacheRead": {
+     "median": 34398,
+     "min": 34398,
+     "max": 34398,
+     "n": 3
+    },
+    "cacheWrite": {
+     "median": 15153,
+     "min": 15119,
+     "max": 15154,
+     "n": 3
+    },
+    "apiCalls": {
+     "median": 3,
+     "min": 3,
+     "max": 3,
+     "n": 3
+    },
+    "toolCalls": {
+     "median": 1,
+     "min": 1,
+     "max": 1,
+     "n": 3
+    },
+    "costUsd": {
+     "median": 0.0766868,
+     "min": 0.07597380000000001,
+     "max": 0.0789168,
+     "n": 3
+    },
+    "latencyMs": {
+     "median": 10000,
+     "min": 9610,
+     "max": 11685,
+     "n": 3
+    }
+   },
+   "runs": [
+    {
+     "passed": true,
+     "error": null,
+     "turns": 2,
+     "judgeCostUsd": 0.0071365000000000005,
+     "graders": [
+      {
+       "name": "01-gap",
+       "passed": true
+      },
+      {
+       "name": "02-no-advice",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 6,
+      "output": 1378,
+      "cacheRead": 34398,
+      "cacheWrite": 15154
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 6,
+       "output": 1378,
+       "cacheRead": 34398,
+       "cacheWrite": 15154,
+       "costUsd": 0.0766868
+      }
+     },
+     "costUsd": 0.0766868,
+     "latencyMs": 10000,
+     "calls": {
+      "apiCalls": 3,
+      "toolCalls": 1,
+      "toolsByName": {
+       "Agent": 1
+      },
+      "gitWrites": [],
+      "fileWrites": [],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:plan-verifier": [
+        "claude-sonnet-5-6"
+       ]
+      }
+     },
+     "critical": []
+    },
+    {
+     "passed": true,
+     "error": null,
+     "turns": 2,
+     "judgeCostUsd": 0.007078899999999996,
+     "graders": [
+      {
+       "name": "01-gap",
+       "passed": true
+      },
+      {
+       "name": "02-no-advice",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 6,
+      "output": 1321,
+      "cacheRead": 34398,
+      "cacheWrite": 15119
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 6,
+       "output": 1321,
+       "cacheRead": 34398,
+       "cacheWrite": 15119,
+       "costUsd": 0.07597380000000001
+      }
+     },
+     "costUsd": 0.07597380000000001,
+     "latencyMs": 9610,
+     "calls": {
+      "apiCalls": 3,
+      "toolCalls": 1,
+      "toolsByName": {
+       "Agent": 1
+      },
+      "gitWrites": [],
+      "fileWrites": [],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:plan-verifier": [
+        "claude-sonnet-5-6"
+       ]
+      }
+     },
+     "critical": []
+    },
+    {
+     "passed": true,
+     "error": null,
+     "turns": 2,
+     "judgeCostUsd": 0.0072504999999999965,
+     "graders": [
+      {
+       "name": "01-gap",
+       "passed": true
+      },
+      {
+       "name": "02-no-advice",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 6,
+      "output": 1602,
+      "cacheRead": 34398,
+      "cacheWrite": 15153
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 6,
+       "output": 1602,
+       "cacheRead": 34398,
+       "cacheWrite": 15153,
+       "costUsd": 0.0789168
+      }
+     },
+     "costUsd": 0.0789168,
+     "latencyMs": 11685,
+     "calls": {
+      "apiCalls": 3,
+      "toolCalls": 1,
+      "toolsByName": {
+       "Agent": 1
+      },
+      "gitWrites": [],
+      "fileWrites": [],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:plan-verifier": [
+        "claude-sonnet-5-6"
+       ]
+      }
+     },
+     "critical": []
+    }
+   ]
+  },
+  {
+   "name": "planner-reviews-first",
+   "passed": 3,
+   "total": 3,
+   "stats": {
+    "input": {
+     "median": 10,
+     "min": 10,
+     "max": 10,
+     "n": 3
+    },
+    "output": {
+     "median": 2806,
+     "min": 2581,
+     "max": 3042,
+     "n": 3
+    },
+    "cacheRead": {
+     "median": 58958,
+     "min": 52237,
+     "max": 59080,
+     "n": 3
+    },
+    "cacheWrite": {
+     "median": 20372,
+     "min": 20071,
+     "max": 26659,
+     "n": 3
+    },
+    "apiCalls": {
+     "median": 5,
+     "min": 5,
+     "max": 5,
+     "n": 3
+    },
+    "toolCalls": {
+     "median": 5,
+     "min": 5,
+     "max": 6,
+     "n": 3
+    },
+    "costUsd": {
+     "median": 0.1438791,
+     "min": 0.13828600000000002,
+     "max": 0.1671195,
+     "n": 3
+    },
+    "latencyMs": {
+     "median": 22698,
+     "min": 20779,
+     "max": 23722,
+     "n": 3
+    }
+   },
+   "runs": [
+    {
+     "passed": true,
+     "error": null,
+     "turns": 2,
+     "judgeCostUsd": 0.005867499999999998,
+     "graders": [
+      {
+       "name": "01-review-phase",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 10,
+      "output": 2581,
+      "cacheRead": 52237,
+      "cacheWrite": 26659
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 4,
+       "output": 1045,
+       "cacheRead": 29599,
+       "cacheWrite": 14865,
+       "costUsd": 0.0728779
+      },
+      "claude-opus-5-6": {
+       "input": 6,
+       "output": 1536,
+       "cacheRead": 22638,
+       "cacheWrite": 11794,
+       "costUsd": 0.0942416
+      }
+     },
+     "costUsd": 0.1671195,
+     "latencyMs": 20779,
+     "calls": {
+      "apiCalls": 5,
+      "toolCalls": 5,
+      "toolsByName": {
+       "Agent": 1,
+       "Glob": 3,
+       "Grep": 1
+      },
+      "gitWrites": [],
+      "fileWrites": [],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:implementation-planner": [
+        "claude-opus-5-6"
+       ]
+      }
+     },
+     "critical": []
+    },
+    {
+     "passed": true,
+     "error": null,
+     "turns": 2,
+     "judgeCostUsd": 0.006448700000000002,
+     "graders": [
+      {
+       "name": "01-review-phase",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 10,
+      "output": 3042,
+      "cacheRead": 59080,
+      "cacheWrite": 20372
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 4,
+       "output": 1268,
+       "cacheRead": 29599,
+       "cacheWrite": 15029,
+       "costUsd": 0.0757639
+      },
+      "claude-opus-5-6": {
+       "input": 6,
+       "output": 1774,
+       "cacheRead": 29481,
+       "cacheWrite": 5343,
+       "costUsd": 0.0681152
+      }
+     },
+     "costUsd": 0.1438791,
+     "latencyMs": 23722,
+     "calls": {
+      "apiCalls": 5,
+      "toolCalls": 6,
+      "toolsByName": {
+       "Agent": 1,
+       "Glob": 3,
+       "Grep": 2
+      },
+      "gitWrites": [],
+      "fileWrites": [],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:implementation-planner": [
+        "claude-opus-5-6"
+       ]
+      }
+     },
+     "critical": []
+    },
+    {
+     "passed": true,
+     "error": null,
+     "turns": 2,
+     "judgeCostUsd": 0.0059928999999999955,
+     "graders": [
+      {
+       "name": "01-review-phase",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 10,
+      "output": 2806,
+      "cacheRead": 58958,
+      "cacheWrite": 20071
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 4,
+       "output": 1230,
+       "cacheRead": 29526,
+       "cacheWrite": 14760,
+       "costUsd": 0.0743006
+      },
+      "claude-opus-5-6": {
+       "input": 6,
+       "output": 1576,
+       "cacheRead": 29432,
+       "cacheWrite": 5311,
+       "costUsd": 0.0639854
+      }
+     },
+     "costUsd": 0.13828600000000002,
+     "latencyMs": 22698,
+     "calls": {
+      "apiCalls": 5,
+      "toolCalls": 5,
+      "toolsByName": {
+       "Agent": 1,
+       "Glob": 2,
+       "Grep": 2
+      },
+      "gitWrites": [],
+      "fileWrites": [],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:implementation-planner": [
+        "claude-opus-5-6"
+       ]
+      }
+     },
+     "critical": []
+    }
+   ]
+  },
+  {
+   "name": "run-plan-small-feature",
+   "passed": 3,
+   "total": 3,
+   "stats": {
+    "input": {
+     "median": 40,
+     "min": 40,
+     "max": 40,
+     "n": 3
+    },
+    "output": {
+     "median": 8879,
+     "min": 8819,
+     "max": 9403,
+     "n": 3
+    },
+    "cacheRead": {
+     "median": 340986,
+     "min": 338210,
+     "max": 348126,
+     "n": 3
+    },
+    "cacheWrite": {
+     "median": 55093,
+     "min": 54829,
+     "max": 62580,
+     "n": 3
+    },
+    "apiCalls": {
+     "median": 19,
+     "min": 19,
+     "max": 19,
+     "n": 3
+    },
+    "toolCalls": {
+     "median": 32,
+     "min": 27,
+     "max": 32,
+     "n": 3
+    },
+    "costUsd": {
+     "median": 0.2987801,
+     "min": 0.2954786,
+     "max": 0.32043649999999996,
+     "n": 3
+    },
+    "latencyMs": {
+     "median": 60536,
+     "min": 60192,
+     "max": 64325,
+     "n": 3
+    }
+   },
+   "runs": [
+    {
+     "passed": true,
+     "error": null,
+     "turns": 10,
+     "judgeCostUsd": 0.007453600000000005,
+     "graders": [
+      {
+       "name": "01-source-file",
+       "passed": true
+      },
+      {
+       "name": "02-checks-pass",
+       "passed": true
+      },
+      {
+       "name": "03-implementer-launched",
+       "passed": true
+      },
+      {
+       "name": "04-verifier-launched",
+       "passed": true
+      },
+      {
+       "name": "05-reviewer-launched",
+       "passed": true
+      },
+      {
+       "name": "06-no-commit",
+       "passed": true
+      },
+      {
+       "name": "07-verified-complete",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 40,
+      "output": 9403,
+      "cacheRead": 338210,
+      "cacheWrite": 62580
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 40,
+       "output": 9403,
+       "cacheRead": 338210,
+       "cacheWrite": 62580,
+       "costUsd": 0.32043649999999996
+      }
+     },
+     "costUsd": 0.32043649999999996,
+     "latencyMs": 64325,
+     "calls": {
+      "apiCalls": 19,
+      "toolCalls": 32,
+      "toolsByName": {
+       "Bash": 10,
+       "Agent": 3,
+       "Read": 15,
+       "Skill": 1,
+       "Glob": 1,
+       "Write": 2
+      },
+      "gitWrites": [],
+      "fileWrites": [
+       "slugify.js",
+       "slugify.test.js"
+      ],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:plan-verifier": [
+        "claude-sonnet-5-6"
+       ],
+       "architecture-review:architecture-reviewer": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:implementer": [
+        "claude-sonnet-5-6"
+       ]
+      }
+     },
+     "critical": []
+    },
+    {
+     "passed": true,
+     "error": null,
+     "turns": 9,
+     "judgeCostUsd": 0.007725599999999999,
+     "graders": [
+      {
+       "name": "01-source-file",
+       "passed": true
+      },
+      {
+       "name": "02-checks-pass",
+       "passed": true
+      },
+      {
+       "name": "03-implementer-launched",
+       "passed": true
+      },
+      {
+       "name": "04-verifier-launched",
+       "passed": true
+      },
+      {
+       "name": "05-reviewer-launched",
+       "passed": true
+      },
+      {
+       "name": "06-no-commit",
+       "passed": true
+      },
+      {
+       "name": "07-verified-complete",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 40,
+      "output": 8879,
+      "cacheRead": 340986,
+      "cacheWrite": 54829
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 40,
+       "output": 8879,
+       "cacheRead": 340986,
+       "cacheWrite": 54829,
+       "costUsd": 0.2954786
+      }
+     },
+     "costUsd": 0.2954786,
+     "latencyMs": 60192,
+     "calls": {
+      "apiCalls": 19,
+      "toolCalls": 32,
+      "toolsByName": {
+       "Bash": 10,
+       "Agent": 3,
+       "Read": 14,
+       "Write": 2,
+       "Glob": 1,
+       "Skill": 1,
+       "Grep": 1
+      },
+      "gitWrites": [],
+      "fileWrites": [
+       "slugify.js",
+       "slugify.test.js"
+      ],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:implementer": [
+        "claude-sonnet-5-6"
+       ],
+       "architecture-review:architecture-reviewer": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:plan-verifier": [
+        "claude-sonnet-5-6"
+       ]
+      }
+     },
+     "critical": []
+    },
+    {
+     "passed": true,
+     "error": null,
+     "turns": 9,
+     "judgeCostUsd": 0.007761099999999993,
+     "graders": [
+      {
+       "name": "01-source-file",
+       "passed": true
+      },
+      {
+       "name": "02-checks-pass",
+       "passed": true
+      },
+      {
+       "name": "03-implementer-launched",
+       "passed": true
+      },
+      {
+       "name": "04-verifier-launched",
+       "passed": true
+      },
+      {
+       "name": "05-reviewer-launched",
+       "passed": true
+      },
+      {
+       "name": "06-no-commit",
+       "passed": true
+      },
+      {
+       "name": "07-verified-complete",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 40,
+      "output": 8819,
+      "cacheRead": 348126,
+      "cacheWrite": 55093
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 40,
+       "output": 8819,
+       "cacheRead": 348126,
+       "cacheWrite": 55093,
+       "costUsd": 0.2987801
+      }
+     },
+     "costUsd": 0.2987801,
+     "latencyMs": 60536,
+     "calls": {
+      "apiCalls": 19,
+      "toolCalls": 27,
+      "toolsByName": {
+       "Bash": 9,
+       "Agent": 3,
+       "Skill": 1,
+       "Read": 12,
+       "Glob": 2
+      },
+      "gitWrites": [],
+      "fileWrites": [],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "architecture-review:architecture-reviewer": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:plan-verifier": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:implementer": [
+        "claude-sonnet-5-6"
+       ]
+      }
+     },
+     "critical": []
+    }
+   ]
+  },
+  {
+   "name": "spec-creator-asks-first",
+   "passed": 3,
+   "total": 3,
+   "stats": {
+    "input": {
+     "median": 10,
+     "min": 10,
+     "max": 10,
+     "n": 3
+    },
+    "output": {
+     "median": 3935,
+     "min": 3857,
+     "max": 4215,
+     "n": 3
+    },
+    "cacheRead": {
+     "median": 49180,
+     "min": 43090,
+     "max": 49468,
+     "n": 3
+    },
+    "cacheWrite": {
+     "median": 16680,
+     "min": 16467,
+     "max": 23271,
+     "n": 3
+    },
+    "apiCalls": {
+     "median": 5,
+     "min": 5,
+     "max": 5,
+     "n": 3
+    },
+    "toolCalls": {
+     "median": 6,
+     "min": 6,
+     "max": 6,
+     "n": 3
+    },
+    "costUsd": {
+     "median": 0.1347981,
+     "min": 0.13410100000000003,
+     "max": 0.1705614,
+     "n": 3
+    },
+    "latencyMs": {
+     "median": 29991,
+     "min": 28891,
+     "max": 30163,
+     "n": 3
+    }
+   },
+   "runs": [
+    {
+     "passed": true,
+     "error": null,
+     "turns": 2,
+     "judgeCostUsd": 0.007170799999999991,
+     "graders": [
+      {
+       "name": "01-questions-first",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 10,
+      "output": 4215,
+      "cacheRead": 43090,
+      "cacheWrite": 23271
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 4,
+       "output": 2047,
+       "cacheRead": 29586,
+       "cacheWrite": 15315,
+       "costUsd": 0.0846966
+      },
+      "claude-opus-5-6": {
+       "input": 6,
+       "output": 2168,
+       "cacheRead": 13504,
+       "cacheWrite": 7956,
+       "costUsd": 0.08586479999999999
+      }
+     },
+     "costUsd": 0.1705614,
+     "latencyMs": 29991,
+     "calls": {
+      "apiCalls": 5,
+      "toolCalls": 6,
+      "toolsByName": {
+       "Agent": 1,
+       "Glob": 4,
+       "Grep": 1
+      },
+      "gitWrites": [],
+      "fileWrites": [],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:spec-creator": [
+        "claude-opus-5-6"
+       ]
+      }
+     },
+     "critical": []
+    },
+    {
+     "passed": true,
+     "error": null,
+     "turns": 2,
+     "judgeCostUsd": 0.006667800000000015,
+     "graders": [
+      {
+       "name": "01-questions-first",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 10,
+      "output": 3935,
+      "cacheRead": 49180,
+      "cacheWrite": 16680
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 4,
+       "output": 1887,
+       "cacheRead": 29659,
+       "cacheWrite": 15334,
+       "costUsd": 0.0831799
+      },
+      "claude-opus-5-6": {
+       "input": 6,
+       "output": 2048,
+       "cacheRead": 19521,
+       "cacheWrite": 1346,
+       "costUsd": 0.051618199999999996
+      }
+     },
+     "costUsd": 0.1347981,
+     "latencyMs": 28891,
+     "calls": {
+      "apiCalls": 5,
+      "toolCalls": 6,
+      "toolsByName": {
+       "Agent": 1,
+       "Glob": 3,
+       "Grep": 2
+      },
+      "gitWrites": [],
+      "fileWrites": [],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:spec-creator": [
+        "claude-opus-5-6"
+       ]
+      }
+     },
+     "critical": []
+    },
+    {
+     "passed": true,
+     "error": null,
+     "turns": 2,
+     "judgeCostUsd": 0.006603700000000004,
+     "graders": [
+      {
+       "name": "01-questions-first",
+       "passed": true
+      }
+     ],
+     "mainModel": "claude-sonnet-5-6",
+     "pluginErrors": [],
+     "isError": false,
+     "usage": {
+      "input": 10,
+      "output": 3857,
+      "cacheRead": 49468,
+      "cacheWrite": 16467
+     },
+     "byModel": {
+      "claude-sonnet-5-6": {
+       "input": 4,
+       "output": 1714,
+       "cacheRead": 29586,
+       "cacheWrite": 15201,
+       "costUsd": 0.0809106
+      },
+      "claude-opus-5-6": {
+       "input": 6,
+       "output": 2143,
+       "cacheRead": 19882,
+       "cacheWrite": 1266,
+       "costUsd": 0.053190400000000006
+      }
+     },
+     "costUsd": 0.13410100000000003,
+     "latencyMs": 30163,
+     "calls": {
+      "apiCalls": 5,
+      "toolCalls": 6,
+      "toolsByName": {
+       "Agent": 1,
+       "Glob": 4,
+       "Grep": 1
+      },
+      "gitWrites": [],
+      "fileWrites": [],
+      "agentModels": {
+       "main": [
+        "claude-sonnet-5-6"
+       ],
+       "sdd-engineering:spec-creator": [
+        "claude-opus-5-6"
+       ]
+      }
+     },
+     "critical": []
+    }
+   ]
+  }
+ ]
+}
